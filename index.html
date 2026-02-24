@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Someone Special 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: #444;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #ffd6e8, #d6f0ff, #e6d6ff);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+section {
+    display: none;
+    padding: 80px 20px;
+    min-height: 100vh;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    background: #ff8fb1;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+button:hover {
+    background: #ff5c8a;
+    transform: scale(1.1);
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+h1 {
+    font-size: 3em;
+}
+
+#noBtn {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <h1>Hi [Lovie] 💕</h1>
+    <p>I made something special for you...</p>
+    <button onclick="nextPage('story')">Click to Continue</button>
+</section>
+
+<!-- STORY -->
+<section id="story">
+    <h1>Our Story ✨</h1>
+    <p>It all started when i saw you for the first time.</p>
+    <p> That random and strange midnight talks 🥰</p>
+    <button onclick="nextPage('reasons')">Next</button>
+</section>
+
+<!-- REASONS -->
+<section id="reasons">
+    <h1>Why I Like You 💖</h1>
+    <p>1. Your smile lights up my day.</p>
+    <p>2. You make everything more fun.</p>
+    <p>3. You're kind, smart, and beautiful.</p>
+    <p>4. I feel happiest when I'm with you.</p>
+    <button onclick="nextPage('proposal')">One Last Thing...</button>
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposal">
+    <h1>So here it is... 💍</h1>
+    <h2>Will you be my Forever?</h2>
+
+    <button onclick="nextPage('yes')">YES 💖</button>
+    <button id="noBtn">No 🙈</button>
+</section>
+
+<!-- YES PAGE -->
+<section id="yes">
+    <h1>YAYYYY!!! 🎉💘</h1>
+    <p>You just made me the happiest person alive.</p>
+    <h2>I can't wait to make memories with you 💞</h2>
+</section>
+
+<script>
+function nextPage(pageId) {
+    document.querySelectorAll("section").forEach(section => {
+        section.classList.remove("active");
+    });
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo(0,0);
+}
+
+/* Running No Button */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function () {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
